@@ -6,9 +6,10 @@ import os
 from pathlib import Path
 
 import pymysql
+from novelscope_paths import PROJECT_ROOT
 
 
-APP_ROOT = Path(__file__).resolve().parents[1]
+APP_ROOT = PROJECT_ROOT
 ENV_FILE = APP_ROOT / "database" / ".env"
 
 

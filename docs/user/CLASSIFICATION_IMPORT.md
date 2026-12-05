@@ -2,9 +2,10 @@
 
 ## Start
 
-From the project root, launch the FastAPI app after installing the Python dependencies confirmed by the project maintainer. The repository currently has no Python dependency manifest:
+From the project root, install the Python dependencies from `requirements.txt`, then launch the FastAPI app with `backend/` and the repository root on `PYTHONPATH`:
 
 ```powershell
+$env:PYTHONPATH = "$(Resolve-Path .\backend);$(Resolve-Path .)"
 python -m uvicorn webapp.app:app --host 127.0.0.1 --port 8000
 ```
 
@@ -24,4 +25,4 @@ Each source row is stored as a ranking appearance; repeated work IDs are retaine
 - `GET /api/v1/classification/records/{appearance_id}`
 - `GET /api/v1/classification/export` (same filters; UTF-8-SIG)
 
-Classification rules live in `webapp/classification_dictionary.json`. Female L1 relationship type and L2 story topic are assessed separately; uncertain cases remain pending or require review.
+Classification rules live in `backend/resources/classification/classification_dictionary.json`. Female L1 relationship type and L2 story topic are assessed separately; uncertain cases remain pending or require review.

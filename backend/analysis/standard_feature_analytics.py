@@ -15,10 +15,11 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query
+from novelscope_paths import PROJECT_ROOT
 
 from webapp.classification_data import DB_PATH
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = PROJECT_ROOT
 AUDIT_DIR = ROOT / "AUDIT_PHASE6"
 DIMENSIONS = ("主角人设", "人物关系", "核心设定", "剧情模式", "核心冲突", "情绪卖点")
 # Conservative, human-authored review candidates only; never merge concepts or

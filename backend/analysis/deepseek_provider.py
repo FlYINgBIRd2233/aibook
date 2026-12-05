@@ -4,14 +4,16 @@ from __future__ import annotations
 import json
 import os
 import time
-from pathlib import Path
 import urllib.error
 import urllib.request
 from typing import Any
+from novelscope_paths import PROJECT_ROOT
 
 
 def _load_project_env() -> None:
-    path = Path(__file__).resolve().parents[1] / ".env"
+    if os.getenv("NOVELSCOPE_SKIP_DOTENV", "").strip().lower() in {"1", "true", "yes"}:
+        return
+    path = PROJECT_ROOT / ".env"
     if not path.is_file():
         return
     for line in path.read_text(encoding="utf-8-sig").splitlines():

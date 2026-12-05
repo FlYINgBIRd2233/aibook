@@ -1,6 +1,6 @@
 
 import json
-from pathlib import Path
+from novelscope_paths import classification_resource_path
 from webapp.unified_categories import (
     MappingConfigurationError, categories_for_channel, load_mapping,
     resolve_subcategory, resolve_mapped_creation_scope, validate_mapping_sources_against_scope,
@@ -8,8 +8,7 @@ from webapp.unified_categories import (
 import pytest
 pytestmark = [pytest.mark.local_snapshot, pytest.mark.local_mapping]
 
-ROOT=Path(__file__).resolve().parents[1]
-CONFIG=ROOT/'phase13_workspace/phase13_mapping/unified_subcategory_mapping_all_channels_v1.json'
+CONFIG=classification_resource_path('unified_subcategory_mapping_all_channels_v1.json')
 
 def test_mapping_configuration_has_both_channels_and_unique_source_pairs():
     data=load_mapping(CONFIG)

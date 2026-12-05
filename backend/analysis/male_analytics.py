@@ -10,8 +10,9 @@ import sqlite3
 import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
+from novelscope_paths import PROJECT_ROOT
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = PROJECT_ROOT
 DB = ROOT / "data" / "classification.sqlite3"
 OUT = ROOT / "reports" / "male_analytics_mvp"
 PLATFORM_NAMES = {"fanqie": "番茄", "qidian": "起点", "qimao": "七猫", "jjwxc": "晋江"}

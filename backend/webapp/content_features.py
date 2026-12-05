@@ -4,12 +4,13 @@ import csv, hashlib, json, sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 from webapp import classification_data as cd
+from novelscope_paths import BACKEND_ROOT, PROJECT_ROOT
 from analysis.content_feature_library import retrieve_features
 from analysis.content_feature_library import recommend_features as _recommend_features
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=PROJECT_ROOT
 REPORT=ROOT/"reports"/"male_content_features_mvp"
-MIGRATION=ROOT/"database"/"migrations"/"content_features_phase2_v1.sql"
-HISTORY_MIGRATION=ROOT/"database"/"migrations"/"recommendation_history_v1.sql"
+MIGRATION=BACKEND_ROOT/"database"/"migrations"/"content_features_phase2_v1.sql"
+HISTORY_MIGRATION=BACKEND_ROOT/"database"/"migrations"/"recommendation_history_v1.sql"
 
 def connect():
     db=sqlite3.connect(cd.DB_PATH, timeout=15); db.row_factory=sqlite3.Row; db.execute("PRAGMA foreign_keys=ON"); return db
@@ -775,7 +776,7 @@ def scoped_creation_feature_candidates(channel, genre="", original_category="", 
     )
 def migrate_writing_works():
  db=connect()
- try: db.executescript((ROOT/"database"/"migrations"/"writing_works_v1.sql").read_text(encoding="utf-8"));db.commit()
+ try: db.executescript((BACKEND_ROOT/"database"/"migrations"/"writing_works_v1.sql").read_text(encoding="utf-8"));db.commit()
  finally: db.close()
 
 def save_writing_work(body):

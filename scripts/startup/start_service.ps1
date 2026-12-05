@@ -22,6 +22,9 @@ if ($script -eq 'api') {
     $startInfo.Arguments = "-m uvicorn webapp.app:app --host 127.0.0.1 --port $Port"
     $startInfo.Environment['NOVELSCOPE_CLASSIFICATION_DB'] = $DatabasePath
     $startInfo.Environment['NOVELSCOPE_REPORT_DIR'] = $ReportPath
+    $pythonPathEntries = @((Join-Path $ProjectRoot 'backend'), $ProjectRoot)
+    if ($env:PYTHONPATH) { $pythonPathEntries += $env:PYTHONPATH -split ';' | Where-Object { $_ } }
+    $startInfo.Environment['PYTHONPATH'] = $pythonPathEntries -join ';'
 } else {
     $startInfo.Arguments = "run dev -- --host 127.0.0.1 --port $Port --strictPort"
     $startInfo.Environment['VITE_API_PROXY_TARGET'] = "http://127.0.0.1:$ApiPort"

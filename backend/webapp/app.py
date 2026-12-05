@@ -18,6 +18,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
+from novelscope_paths import PROJECT_ROOT
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile, Request
 from fastapi.responses import JSONResponse
@@ -46,7 +47,7 @@ from webapp.api import platforms as platforms_api
 
 
 logger = logging.getLogger("novelscope.api")
-FEATURE_REPORT_DIR = Path(__file__).resolve().parents[1] / "reports" / "male_content_features_mvp"
+FEATURE_REPORT_DIR = PROJECT_ROOT / "reports" / "male_content_features_mvp"
 _IMPORT_PREVIEW_TOKENS: dict[str, tuple[str, str, str, float]] = {}
 _WRITING_GENERATION_LOCK = threading.Lock()
 _WRITING_REQUESTS: dict[str, list[float]] = {}

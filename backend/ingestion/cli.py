@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import os
 import sys
 from pathlib import Path
 from datetime import datetime, timezone
@@ -22,26 +23,48 @@ from ingestion.service import import_qidian_records, import_qimao_records
 from ingestion.service import import_jinjiang_records
 
 
-def _load_fanqie_crawler():
-    crawler_path = APP_ROOT / "pachong" / "fanqie.py"
+ADAPTER_DIR_ENV = "NOVELSCOPE_INGESTION_ADAPTER_DIR"
+
+
+def resolve_adapter_path(module_filename: str, adapter_dir: Path | None = None) -> Path:
+    """Resolve an optional external ingestion adapter without a machine-specific default."""
+    configured_dir = adapter_dir or (Path(os.environ[ADAPTER_DIR_ENV]) if os.environ.get(ADAPTER_DIR_ENV) else None)
+    if configured_dir is None:
+        raise RuntimeError(
+            f"External ingestion adapter is not configured. Pass --adapter-dir or set {ADAPTER_DIR_ENV}."
+        )
+    adapter_path = configured_dir.expanduser().resolve() / module_filename
+    if not adapter_path.parent.is_dir():
+        raise FileNotFoundError(
+            f"Configured external adapter directory does not exist; provide a valid --adapter-dir "
+            f"or {ADAPTER_DIR_ENV}."
+        )
+    if not adapter_path.is_file():
+        raise FileNotFoundError(
+            f"Required external adapter module '{module_filename}' was not found in the configured directory."
+        )
+    return adapter_path
+
+
+def _load_external_adapter(module_filename: str, module_name: str, adapter_dir: Path | None = None):
+    adapter_path = resolve_adapter_path(module_filename, adapter_dir)
     sys.dont_write_bytecode = True
-    spec = importlib.util.spec_from_file_location("aibook_existing_fanqie_crawler", crawler_path)
+    spec = importlib.util.spec_from_file_location(module_name, adapter_path)
     if spec is None or spec.loader is None:
-        raise RuntimeError(f"Could not load existing crawler: {crawler_path}")
+        raise RuntimeError(f"Could not load configured external adapter module '{module_filename}'.")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
+def _load_fanqie_crawler(adapter_dir: Path | None = None):
+    return _load_external_adapter("fanqie.py", "aibook_external_fanqie_adapter", adapter_dir)
+
+
 def run_qidian_crawl(*, limit: int, batch_key: str, dry_run: bool = False,
-                     export_path: Path | None = None, rank_definition_code: str = "sign_new_book_chn21") -> dict:
-    crawler_path = APP_ROOT / "pachong" / "qidian.py"
-    sys.dont_write_bytecode = True
-    spec = importlib.util.spec_from_file_location("aibook_qidian_crawler", crawler_path)
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"Could not load Qidian crawler: {crawler_path}")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+                     export_path: Path | None = None, rank_definition_code: str = "sign_new_book_chn21",
+                     adapter_dir: Path | None = None) -> dict:
+    module = _load_external_adapter("qidian.py", "aibook_external_qidian_adapter", adapter_dir)
     rows = module.crawl_qidian(limit=limit, headless=True)
     if export_path is not None:
         export_path = export_path.resolve()
@@ -56,16 +79,11 @@ def run_qidian_crawl(*, limit: int, batch_key: str, dry_run: bool = False,
 
 
 def run_qimao_crawl(*, limit: int, batch_key: str, dry_run: bool = False,
-                    export_path: Path | None = None, rank_definition_code: str = "boy_hot_month") -> dict:
+                    export_path: Path | None = None, rank_definition_code: str = "boy_hot_month",
+                    adapter_dir: Path | None = None) -> dict:
     if not 1 <= limit <= 3:
         raise ValueError("Qimao system ingestion is limited to 1-3 works per run")
-    crawler_path = APP_ROOT / "pachong" / "qimao.py"
-    sys.dont_write_bytecode = True
-    spec = importlib.util.spec_from_file_location("aibook_qimao_crawler", crawler_path)
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"Could not load Qimao crawler: {crawler_path}")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    module = _load_external_adapter("qimao.py", "aibook_external_qimao_adapter", adapter_dir)
     rows = module.crawl_qimao(limit=limit)
     if export_path is not None:
         export_path = export_path.resolve()
@@ -79,15 +97,11 @@ def run_qimao_crawl(*, limit: int, batch_key: str, dry_run: bool = False,
 
 def run_jinjiang_crawl(*, limit: int, batch_key: str, dry_run: bool = False,
                        export_path: Path | None = None,
-                       rank_definition_code: str = "monthly_orderstr_5") -> dict:
+                       rank_definition_code: str = "monthly_orderstr_5",
+                       adapter_dir: Path | None = None) -> dict:
     if not 1 <= limit <= 3:
         raise ValueError("Jinjiang first-run collection is limited to 1-3 works")
-    crawler_path = APP_ROOT / "pachong" / "jinjiangyue.py"
-    spec = importlib.util.spec_from_file_location("aibook_jinjiang_monthly_crawler", crawler_path)
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"Could not load Jinjiang crawler: {crawler_path}")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    module = _load_external_adapter("jinjiangyue.py", "aibook_external_jinjiang_adapter", adapter_dir)
     rows = module.crawl_jjwxc(limit=limit)
     if export_path is not None:
         export_path = export_path.resolve()
@@ -101,15 +115,10 @@ def run_jinjiang_crawl(*, limit: int, batch_key: str, dry_run: bool = False,
     return result
 
 
-def export_jinjiang_candidate(*, limit: int, export_path: Path) -> dict:
+def export_jinjiang_candidate(*, limit: int, export_path: Path, adapter_dir: Path | None = None) -> dict:
     if not 1 <= limit <= 3:
         raise ValueError("Jinjiang update checks are limited to the approved 1-3 work scope")
-    crawler_path = APP_ROOT / "pachong" / "jinjiangyue.py"
-    spec = importlib.util.spec_from_file_location("aibook_jinjiang_candidate_crawler", crawler_path)
-    if spec is None or spec.loader is None:
-        raise RuntimeError(f"Could not load Jinjiang crawler: {crawler_path}")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    module = _load_external_adapter("jinjiangyue.py", "aibook_external_jinjiang_adapter", adapter_dir)
     rows = module.crawl_jjwxc(limit=limit)
     export_path = export_path.resolve()
     export_path.parent.mkdir(parents=True, exist_ok=True)
@@ -159,9 +168,10 @@ def _fanqie_target(rank_definition_code: str, *, for_check: bool) -> dict:
         connection.close()
 
 
-def export_fanqie_csv(export_path: Path, *, rank_definition_code: str = "rank_1_1_1140") -> dict:
+def export_fanqie_csv(export_path: Path, *, rank_definition_code: str = "rank_1_1_1140",
+                      adapter_dir: Path | None = None) -> dict:
+    module = _load_fanqie_crawler(adapter_dir)
     target = _fanqie_target(rank_definition_code, for_check=True)
-    module = _load_fanqie_crawler()
     export_path = export_path.resolve()
     export_path.parent.mkdir(parents=True, exist_ok=True)
     if export_path.exists():
@@ -184,9 +194,9 @@ def export_fanqie_csv(export_path: Path, *, rank_definition_code: str = "rank_1_
 
 
 def run_fanqie_crawler(*, dry_run: bool = False, export_path: Path | None = None,
-                       rank_definition_code: str = "rank_1_1_1140") -> dict:
-    # Keep the crawler's CSV export in aibook/exports, never in pachong, and
-    # never overwrite an existing export. If ingestion fails, the CSV remains
+                       rank_definition_code: str = "rank_1_1_1140", adapter_dir: Path | None = None) -> dict:
+    # Keep the CSV export in the project exports directory and never overwrite
+    # an existing export. If ingestion fails, the CSV remains
     # available for retry.
     if export_path is None:
         export_dir = APP_ROOT / "exports"
@@ -196,7 +206,7 @@ def run_fanqie_crawler(*, dry_run: bool = False, export_path: Path | None = None
     else:
         export_path = export_path.resolve()
         export_path.parent.mkdir(parents=True, exist_ok=True)
-    exported = export_fanqie_csv(export_path, rank_definition_code=rank_definition_code)
+    exported = export_fanqie_csv(export_path, rank_definition_code=rank_definition_code, adapter_dir=adapter_dir)
     # A fresh crawler execution is a new observation even when every value is
     # unchanged. The file-import command remains content-hash idempotent.
     result = import_fanqie_csv(
@@ -211,12 +221,12 @@ def run_fanqie_crawler(*, dry_run: bool = False, export_path: Path | None = None
 
 def run_fanqie_direct_crawl(*, limit: int, batch_key: str, rank_definition_code: str,
                             dry_run: bool = False, export_path: Path | None = None,
-                            auto_detail_backfill: bool = True) -> dict:
+                            auto_detail_backfill: bool = True, adapter_dir: Path | None = None) -> dict:
     """Crawl Fanqie into structured rows and persist through the unified path."""
     if not 1 <= limit <= 30:
         raise ValueError("Fanqie collection limit must be between 1 and 30")
+    module = _load_fanqie_crawler(adapter_dir)
     target = _fanqie_target(rank_definition_code, for_check=False)
-    module = _load_fanqie_crawler()
     rows = module.get_fanqie_rank_all_30(target_url=target["source_url"], fallback_category=None, limit=limit)
     for row in rows:
         row["rank_definition_code"] = rank_definition_code
@@ -339,6 +349,13 @@ def run_fanqie_detail_backfill(
     return summary
 
 
+def _add_adapter_dir_argument(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--adapter-dir", type=Path,
+        help=f"Directory containing optional external platform adapters (or set {ADAPTER_DIR_ENV})",
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Import existing aibook crawler output into MySQL")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -354,6 +371,7 @@ def main() -> int:
     crawl_parser.add_argument("--export-path", type=Path, help="Optional new CSV output path; existing files are never overwritten")
     crawl_parser.add_argument("--rank-definition-code", default="rank_1_1_1140")
     crawl_parser.add_argument("--machine", action="store_true", help=argparse.SUPPRESS)
+    _add_adapter_dir_argument(crawl_parser)
 
     fanqie_direct_parser = subparsers.add_parser(
         "crawl-fanqie-direct", help="Crawl and ingest Fanqie structured rows without a CSV intermediate",
@@ -365,6 +383,7 @@ def main() -> int:
     fanqie_direct_parser.add_argument("--no-detail-backfill", action="store_true")
     fanqie_direct_parser.add_argument("--dry-run", action="store_true")
     fanqie_direct_parser.add_argument("--machine", action="store_true", help=argparse.SUPPRESS)
+    _add_adapter_dir_argument(fanqie_direct_parser)
 
     qidian_parser = subparsers.add_parser("crawl-qidian", help="Crawl the verified Qidian board and ingest directly")
     qidian_parser.add_argument("--limit", type=int, default=3, help="Maximum works to crawl (1-30)")
@@ -373,6 +392,7 @@ def main() -> int:
     qidian_parser.add_argument("--export-path", type=Path, help="Optional diagnostic CSV; not required for ingestion")
     qidian_parser.add_argument("--dry-run", action="store_true", help="Roll back all business table changes")
     qidian_parser.add_argument("--machine", action="store_true", help=argparse.SUPPRESS)
+    _add_adapter_dir_argument(qidian_parser)
 
     qimao_parser = subparsers.add_parser("crawl-qimao", help="Crawl Qimao male hot monthly board and ingest directly")
     qimao_parser.add_argument("--limit", type=int, default=3, choices=range(1, 4))
@@ -381,6 +401,7 @@ def main() -> int:
     qimao_parser.add_argument("--export-path", type=Path, help="Optional diagnostic CSV; not required for ingestion")
     qimao_parser.add_argument("--dry-run", action="store_true", help="Roll back all business table changes")
     qimao_parser.add_argument("--machine", action="store_true", help=argparse.SUPPRESS)
+    _add_adapter_dir_argument(qimao_parser)
 
     jinjiang_parser = subparsers.add_parser("crawl-jinjiang", help="Crawl Jinjiang monthly chart and ingest directly")
     jinjiang_parser.add_argument("--limit", type=int, default=3, choices=range(1, 4))
@@ -389,11 +410,13 @@ def main() -> int:
     jinjiang_parser.add_argument("--export-path", type=Path, help="Optional diagnostic Excel output")
     jinjiang_parser.add_argument("--dry-run", action="store_true", help="Roll back all database changes")
     jinjiang_parser.add_argument("--machine", action="store_true", help=argparse.SUPPRESS)
+    _add_adapter_dir_argument(jinjiang_parser)
 
     check_jinjiang_parser = subparsers.add_parser("scrape-jinjiang", help="Create a read-only Jinjiang monthly check candidate")
     check_jinjiang_parser.add_argument("--limit", type=int, default=3, choices=range(1, 4))
     check_jinjiang_parser.add_argument("--export-path", type=Path, required=True)
     check_jinjiang_parser.add_argument("--machine", action="store_true", help=argparse.SUPPRESS)
+    _add_adapter_dir_argument(check_jinjiang_parser)
 
     import_jinjiang_parser = subparsers.add_parser("import-jinjiang-candidate", help="Import a previously confirmed Jinjiang candidate")
     import_jinjiang_parser.add_argument("json_path", type=Path)
@@ -405,6 +428,7 @@ def main() -> int:
     scrape_parser.add_argument("--export-path", type=Path, required=True)
     scrape_parser.add_argument("--rank-definition-code", default="rank_1_1_1140")
     scrape_parser.add_argument("--machine", action="store_true", help=argparse.SUPPRESS)
+    _add_adapter_dir_argument(scrape_parser)
     import_parser.add_argument("--machine", action="store_true", help=argparse.SUPPRESS)
 
     detail_parser = subparsers.add_parser(
@@ -428,18 +452,23 @@ def main() -> int:
             rank_definition_code=args.rank_definition_code,
             export_path=args.export_path, dry_run=args.dry_run,
             auto_detail_backfill=not args.no_detail_backfill,
+            adapter_dir=args.adapter_dir,
         )
     elif args.command == "crawl-qidian":
         result = run_qidian_crawl(limit=args.limit, batch_key=args.batch_key, dry_run=args.dry_run,
-                                  export_path=args.export_path, rank_definition_code=args.rank_definition_code)
+                                  export_path=args.export_path, rank_definition_code=args.rank_definition_code,
+                                  adapter_dir=args.adapter_dir)
     elif args.command == "crawl-qimao":
         result = run_qimao_crawl(limit=args.limit, batch_key=args.batch_key, dry_run=args.dry_run,
-                                 export_path=args.export_path, rank_definition_code=args.rank_definition_code)
+                                 export_path=args.export_path, rank_definition_code=args.rank_definition_code,
+                                 adapter_dir=args.adapter_dir)
     elif args.command == "crawl-jinjiang":
         result = run_jinjiang_crawl(limit=args.limit, batch_key=args.batch_key, dry_run=args.dry_run,
-                                    export_path=args.export_path, rank_definition_code=args.rank_definition_code)
+                                    export_path=args.export_path, rank_definition_code=args.rank_definition_code,
+                                    adapter_dir=args.adapter_dir)
     elif args.command == "scrape-jinjiang":
-        result = export_jinjiang_candidate(limit=args.limit, export_path=args.export_path)
+        result = export_jinjiang_candidate(limit=args.limit, export_path=args.export_path,
+                                           adapter_dir=args.adapter_dir)
     elif args.command == "import-jinjiang-candidate":
         result = import_jinjiang_candidate(args.json_path, batch_key=args.batch_key,
                                            rank_definition_code=args.rank_definition_code)
@@ -452,10 +481,12 @@ def main() -> int:
             batch_key=args.batch_key,
         )
     elif args.command == "scrape-fanqie":
-        result = export_fanqie_csv(args.export_path, rank_definition_code=args.rank_definition_code)
+        result = export_fanqie_csv(args.export_path, rank_definition_code=args.rank_definition_code,
+                                   adapter_dir=args.adapter_dir)
     else:
         result = run_fanqie_crawler(dry_run=args.dry_run, export_path=args.export_path,
-                                    rank_definition_code=args.rank_definition_code)
+                                    rank_definition_code=args.rank_definition_code,
+                                    adapter_dir=args.adapter_dir)
     if getattr(args, "machine", False):
         print("AIBOOK_RESULT=" + json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     else:

@@ -2,7 +2,8 @@ from __future__ import annotations
 import json,sqlite3,hashlib
 from pathlib import Path
 from collections import Counter
-ROOT=Path(__file__).resolve().parents[1]
+from novelscope_paths import PROJECT_ROOT
+ROOT=PROJECT_ROOT
 MALE=''.join(map(chr,(0x7537,0x9891)))
 
 def audit_db(path):

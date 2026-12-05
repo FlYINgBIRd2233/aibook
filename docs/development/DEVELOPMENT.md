@@ -2,11 +2,11 @@
 
 ## 代码边界
 
-- 正式后端入口：`webapp.app:app`；API 路由模块位于 `webapp/api/`。
+- 正式后端入口：`webapp.app:app`；后端模块位于 `backend/`，API 路由模块位于 `backend/webapp/api/`。
 - 正式前端位于 `frontend/`，React + TypeScript + Vite；页面按业务域放在 `frontend/src/features/`，共享 API、类型与组件放在 `frontend/src/shared/`。
-- 分析算法放在 `analysis/`，采集/导入逻辑放在 `ingestion/`。
-- 数据库结构和历史 schema migration 在 `database/`；应用当前业务数据存于 SQLite。
-- 映射 JSON `phase13_workspace/phase13_mapping/unified_subcategory_mapping_all_channels_v1.json` 是运行资源，需保持原路径。
+- 分析算法放在 `backend/analysis/`，采集/导入逻辑放在 `backend/ingestion/`。
+- 数据库结构和历史 schema migration 在 `backend/database/`；应用当前业务数据存于仓库根 `data/` 下的 SQLite。
+- 分类字典与统一映射位于 `backend/resources/classification/`，由 `novelscope_paths.classification_resource_path()` 定位。
 
 ## 测试
 
@@ -15,6 +15,7 @@
 Python 运行依赖由根目录 `requirements.txt` 管理；开发和测试依赖由 `requirements-dev.txt` 管理。在安装开发依赖的解释器中，从仓库根目录执行：
 
 ```powershell
+$env:PYTHONPATH = "$(Resolve-Path .\backend);$(Resolve-Path .)"
 python -m unittest analysis.tests.test_female_relation -v
 python -m unittest scripts.tests.test_project_paths -v
 ```

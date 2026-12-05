@@ -3,6 +3,10 @@ $global:novelscopeNewApi = $false
 $global:novelscopeNewUi = $false
 if (-not $env:NOVELSCOPE_PROJECT_ROOT) { $env:NOVELSCOPE_PROJECT_ROOT = Split-Path -Parent (Split-Path -Parent $PSScriptRoot) }
 $root = [IO.Path]::GetFullPath($env:NOVELSCOPE_PROJECT_ROOT)
+$backendPythonPath = Join-Path $root 'backend'
+$pythonPathEntries = @($backendPythonPath, $root)
+if ($env:PYTHONPATH) { $pythonPathEntries += $env:PYTHONPATH -split ';' | Where-Object { $_ } }
+$pythonPath = $pythonPathEntries -join ';'
 $log = Join-Path $env:TEMP 'novelscope-startup.log'
 $apiPort = [int]$env:NOVELSCOPE_API_PORT
 $uiPort = if ($env:NOVELSCOPE_UI_PORT) { [int]$env:NOVELSCOPE_UI_PORT } else { 5173 }
@@ -100,7 +104,7 @@ function Start-Logged([string]$file, [string]$arguments, [string]$cwd, [hashtabl
 $global:novelscopeStarted = @()
 if (-not $apiOwned) {
     Write-Host '[3/7] Starting backend...'
-    $api = Start-Logged $python "-m uvicorn webapp.app:app --host 127.0.0.1 --port $apiPort" $root @{NOVELSCOPE_CLASSIFICATION_DB=$db; NOVELSCOPE_REPORT_DIR=$env:NOVELSCOPE_REPORT_DIR; NOVELSCOPE_UI_PORT=[string]$uiPort}
+    $api = Start-Logged $python "-m uvicorn webapp.app:app --host 127.0.0.1 --port $apiPort" $root @{NOVELSCOPE_CLASSIFICATION_DB=$db; NOVELSCOPE_REPORT_DIR=$env:NOVELSCOPE_REPORT_DIR; NOVELSCOPE_UI_PORT=[string]$uiPort; PYTHONPATH=$pythonPath}
     $global:novelscopeNewApi = $true
 } else { $api = $null; Write-Host '[3/7] Backend is already running.' }
 Write-Host '[4/7] Waiting for backend...'

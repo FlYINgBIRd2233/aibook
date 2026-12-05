@@ -2,13 +2,13 @@
 
 ## 当前应用
 
-NovelScope FastAPI 当前主要业务数据存于 SQLite，默认路径为 `data/classification.sqlite3`，可通过 `NOVELSCOPE_CLASSIFICATION_DB` 覆盖。正式数据库与本地导入作品数据不随代码仓库分发。测试应使用隔离副本；`tests/conftest.py` 会为全局 pytest 会话创建临时数据库副本。
+NovelScope FastAPI 当前主要业务数据存于 SQLite，默认路径为 `data/classification.sqlite3`，可通过 `NOVELSCOPE_CLASSIFICATION_DB` 覆盖。正式数据库与本地导入作品数据不随代码仓库分发。测试应使用隔离数据库；`tests/conftest.py` 默认创建临时空 SQLite 文件，不会读取、连接或复制默认应用数据库。显式配置的外部测试快照会先复制到临时目录，详见[测试说明](../development/TESTING.md)。
 
-分类映射配置位于 `phase13_workspace/phase13_mapping/unified_subcategory_mapping_all_channels_v1.json`，是运行时文件而非用户作品数据，必须在部署包中保留原路径。
+分类映射配置与分类字典位于 `backend/resources/classification/`，是运行时资源而非用户作品数据，部署时需保留这两个 JSON 文件。
 
 ## Schema 与迁移
 
-`database/` 当前保留早期 MySQL schema/seed/workflow 和多版本迁移文件，部分迁移对应已完成的历史任务。不要仅凭文件名对当前 SQLite 执行这些 SQL。应用 SQLite 初始化逻辑位于 `webapp/classification_data.py` 等模块；数据库结构调整必须先确认当前数据库类型、脚本目标和隔离验证流程。
+`backend/database/` 当前保留早期 MySQL schema/seed/workflow 和多版本迁移文件，部分迁移对应已完成的历史任务。不要仅凭文件名对当前 SQLite 执行这些 SQL。应用 SQLite 初始化逻辑位于 `backend/webapp/classification_data.py` 等模块；数据库结构调整必须先确认当前数据库类型、脚本目标和隔离验证流程。
 
 ## 安全要求
 

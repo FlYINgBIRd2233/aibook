@@ -2,9 +2,10 @@
 import json
 from pathlib import Path
 from typing import Any
+from novelscope_paths import PROJECT_ROOT, classification_resource_path
 
-ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MAPPING_PATH = ROOT / "phase13_workspace" / "phase13_mapping" / "unified_subcategory_mapping_all_channels_v1.json"
+ROOT = PROJECT_ROOT
+DEFAULT_MAPPING_PATH = classification_resource_path("unified_subcategory_mapping_all_channels_v1.json")
 REQUIRED_CHANNELS = {"male", "female"}
 REQUIRED_PLATFORMS = {"fanqie", "qidian", "qimao", "jjwxc"}
 

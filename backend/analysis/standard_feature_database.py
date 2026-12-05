@@ -5,8 +5,9 @@ from datetime import datetime,timezone
 from pathlib import Path
 from typing import Iterable
 from webapp.classification_data import DB_PATH
+from novelscope_paths import PROJECT_ROOT
 
-SCHEMA_SQL=Path(__file__).resolve().parents[1]/'AUDIT_PHASE6'/'STANDARD_FEATURE_DATABASE_MIGRATION.sql'
+SCHEMA_SQL=PROJECT_ROOT/'AUDIT_PHASE6'/'STANDARD_FEATURE_DATABASE_MIGRATION.sql'
 SCHEMA="""
 PRAGMA foreign_keys=ON;
 CREATE TABLE IF NOT EXISTS standard_feature_concepts(

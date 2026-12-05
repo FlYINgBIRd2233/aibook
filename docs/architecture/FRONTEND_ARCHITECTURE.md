@@ -1,6 +1,6 @@
 # 前端架构
 
-`frontend/` 是 NovelScope 唯一正式前端，使用 React + TypeScript + Vite，通过共享 API client 连接 `webapp/` FastAPI 后端。旧版静态前端已退役并删除，不再维护。
+`frontend/` 是 NovelScope 唯一正式前端，使用 React + TypeScript + Vite，通过共享 API client 连接 `backend/webapp/` 中的 FastAPI 后端（Python 导入名为 `webapp`）。旧版静态前端已退役并删除，不再维护。
 
 新增页面放在 `frontend/src/features/<业务域>/pages/`；页面专属组件、services 和 types 放在对应 feature 中。跨业务复用组件、API 基础 client、hooks 与类型放在 `frontend/src/shared/`。路由统一登记于 `frontend/src/app/router.tsx`。启动方式为项目根目录 `start.bat`，前端默认 5173，后端默认 8000，Vite 将 `/api` 代理到 FastAPI。
 

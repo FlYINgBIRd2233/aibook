@@ -13,6 +13,7 @@ import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
+from novelscope_paths import PROJECT_ROOT
 
 PROMPT_VERSION = "female-relation-1.0.0"
 # Deterministic mapping version is tracked independently from the AI prompt.
@@ -33,7 +34,7 @@ TAG_RELATIONS = {
     "jjwxc": {**RELATIONS}, "qimao": {**RELATIONS}, "qidian": {**RELATIONS},
 }
 CATEGORY_SEPARATORS = re.compile(r"[-－—–/＞>：:|,，、·;；()（）\[\]【】\s]+")
-DB_PATH = Path(os.environ.get("NOVELSCOPE_CLASSIFICATION_DB", Path(__file__).resolve().parents[1] / "data" / "classification.sqlite3")).resolve()
+DB_PATH = Path(os.environ.get("NOVELSCOPE_CLASSIFICATION_DB", PROJECT_ROOT / "data" / "classification.sqlite3")).resolve()
 
 PROMPT = """你是女频作品关系类型审阅器。仅根据简介、原始分类和原始标签分析作品关系类型，不得仅根据人物性别、主角身份、故事题材或简介没有提及爱情推断关系类型。只有明确证据支持不存在CP时才可判断 no_cp；简介未提感情线应判断 unknown。多种关系并存且无法确定主要关系时判断 unknown。返回 JSON：relation_type（romance/danmei/baihe/no_cp/unknown）、confidence（0-1）、evidence（原文证据数组）、reasoning、status（confirmed/uncertain）。分析角色性别、人物关系、明确爱情、CP对象、感情线重要性、无CP设定与证据充分性。\n简介：{description}\n原始分类：{category}\n原始标签：{tags}"""
 

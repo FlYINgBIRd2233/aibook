@@ -15,8 +15,9 @@ from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
+from novelscope_paths import PROJECT_ROOT
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = PROJECT_ROOT
 DEFAULT_DICTIONARY = ROOT / "AUDIT_PHASE6" / "FEATURE_STANDARD_DICTIONARY_FINAL.csv"
 DEFAULT_SCOPE_MAP = ROOT / "AUDIT_PHASE6" / "DICTIONARY_SCOPE_MAPPING.csv"
 DEFAULT_APPROVED_EXPANSIONS = ROOT / "AUDIT_PHASE6" / "APPROVED_KEYWORD_EXPANSIONS.csv"

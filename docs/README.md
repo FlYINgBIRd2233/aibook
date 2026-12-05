@@ -1,6 +1,6 @@
 # NovelScope 文档导航
 
-按读者目标查找当前说明。历史数据库方案保留在 archive，不代表当前后端数据库运行方式。
+按读者目标查找当前说明。当前正式系统使用 SQLite；archive 中只保留历史架构背景，不提供当前可执行的数据库或采集步骤。
 
 ## 用户指南
 
@@ -28,5 +28,5 @@
 
 ## 历史资料
 
-- [旧 MySQL/采集工作流说明](archive/DATABASE_MYSQL_LEGACY.md)（仅供历史查阅，不适用于当前 SQLite 应用）
+- [早期 MySQL 数据与采集架构](archive/DATABASE_MYSQL_LEGACY.md)（仅供架构演变参考；当前部署请看[SQLite 数据库说明](architecture/DATABASE.md)）
 - `project/`、`reference/keyword_dictionaries/`、`reference/data_sources/`：历史项目材料和外部参考资料，公开发布前须核对授权及数据内容。

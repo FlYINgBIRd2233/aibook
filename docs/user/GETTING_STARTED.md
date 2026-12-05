@@ -39,9 +39,12 @@ Set-Location ..
 
 Windows 本地完整启动：在仓库根目录运行 `start.bat`。默认 API 为 `http://127.0.0.1:8000`，Vite 前端为 `http://127.0.0.1:5173`；`stop.bat` 只停止本启动器登记的服务。
 
+独立演示环境的启动脚本当前位于 `scripts/demo/start_demo.bat` 和 `scripts/demo/stop_demo.bat`，使用演示端口 8010/5174 与独立数据库。它们不是根目录包装器；使用前请阅读[脚本说明](../../scripts/README.md)，并确认演示配置和数据库路径符合预期。
+
 仅启动后端：
 
 ```powershell
+$env:PYTHONPATH = "$(Resolve-Path .\backend);$(Resolve-Path .)"
 python -m uvicorn webapp.app:app --host 127.0.0.1 --port 8000
 ```
 
@@ -58,7 +61,8 @@ npm run dev
 Set-Location frontend
 npm run typecheck
 npm run lint
+npm run test
 npm run build
 ```
 
-后端测试示例：从仓库根目录运行 `python -m unittest analysis.tests.test_female_relation -v`。测试数据隔离行为见 `tests/conftest.py`；不要为测试指向正式数据库。
+后端测试示例：从仓库根目录先设置 `PYTHONPATH` 包含 `backend` 和仓库根目录，再运行 `python -m unittest analysis.tests.test_female_relation -v`。测试数据隔离行为见 `tests/conftest.py`；不要为测试指向正式数据库。

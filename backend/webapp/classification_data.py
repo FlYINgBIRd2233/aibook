@@ -12,14 +12,15 @@ import hashlib
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
+from novelscope_paths import PROJECT_ROOT, classification_resource_path
 
 from openpyxl import load_workbook
 
 logger = logging.getLogger(__name__)
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = PROJECT_ROOT
 DATA_DIR = ROOT / "data"
 DB_PATH = Path(os.environ.get("NOVELSCOPE_CLASSIFICATION_DB", DATA_DIR / "classification.sqlite3")).resolve()
-DICT_PATH = Path(__file__).with_name("classification_dictionary.json")
+DICT_PATH = classification_resource_path("classification_dictionary.json")
 FEMALE_RELATION_TYPES = tuple(item["code"] for item in json.loads(DICT_PATH.read_text(encoding="utf-8"))["female"]["relation_codes"])
 PLATFORMS = {"番茄": "fanqie", "番茄小说": "fanqie", "fanqie": "fanqie", "起点": "qidian", "起点中文网": "qidian", "qidian": "qidian", "七猫": "qimao", "七猫中文网": "qimao", "qimao": "qimao", "晋江": "jjwxc", "晋江文学城": "jjwxc", "jjwxc": "jjwxc", "jinjiang": "jjwxc"}
 PLATFORM_NAMES = {"fanqie": "番茄", "qidian": "起点", "qimao": "七猫", "jjwxc": "晋江"}

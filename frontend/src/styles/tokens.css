@@ -1,0 +1,11 @@
+:root {
+  font-family: Inter, "SF Pro Display", "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #222332;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --font-xs: 12px; --font-sm: 14px; --font-md: 16px; --font-lg: 20px; --font-xl: 28px; --font-2xl: 36px;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --space-8: 32px; --space-12: 48px;
+  --radius-control: 9px; --radius-card: 18px; --radius-panel: 24px;
+  --shadow-card: 0 12px 36px rgb(42 39 65 / 6%); --shadow-float: 0 20px 60px rgb(29 33 55 / 15%);
+  --focus-ring: 0 0 0 3px rgb(107 91 230 / 25%);
+}

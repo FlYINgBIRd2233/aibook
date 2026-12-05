@@ -1,0 +1,90 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*secret*
+*credentials*
+
+# Python environments, bytecode, and test/tool caches
+# Coverage and browser/test artifacts
+.coverage
+.coverage.*
+/htmlcov/
+/coverage/
+/frontend/coverage/
+/playwright-report/
+/test-results/
+/frontend/.vite/
+*.tsbuildinfo
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Frontend dependencies and local package caches
+node_modules/
+frontend/.npm-cache/
+.npm/
+
+# Local databases and SQLite sidecar files
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*
+*.mdb
+
+# Local logs and temporary/editor artifacts
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Local backups and generated application data
+/backups/
+/data/
+/exports/
+/reports/
+/artifacts/
+/NovelScope_522个现有内容特征完整分类结果.xlsx
+/analysis/female_relation_candidates.csv
+/analysis/female_relation_gold_template.csv
+/inspect_schema_tmp.py
+/probe_strategy.py
+/scripts/run_male_content_features_deepseek.py
+
+# Historical/reference office documents pending redistribution-rights review
+/NovelScope_*.docx
+/docs/project/*.docx
+/docs/reference/keyword_dictionaries/
+/docs/reference/data_sources/
+/docs/reference/classification/*.docx
+
+# Collected source datasets; keep crawler source code
+/pachong/*.csv
+/pachong/*.json
+/pachong/*.jsonl
+/pachong/*.xlsx
+/pachong/*.zip
+/pachong/output/
+/docs/reference/raw_data_samples/
+
+# Build outputs
+/frontend/dist/
+/build/
+/dist/
+/pachong/

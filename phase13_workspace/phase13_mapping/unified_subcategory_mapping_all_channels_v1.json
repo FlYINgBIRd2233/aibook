@@ -1,0 +1,1158 @@
+{
+  "schema_version": "1.0.0",
+  "mapping_version": "phase13-all-channel-v1",
+  "status": "draft_for_user_review",
+  "identity_scope": [
+    "channel",
+    "genre",
+    "platform",
+    "original_category"
+  ],
+  "channels": {
+    "male": {
+      "enabled_for_creation": true,
+      "groups": [
+        {
+          "unified_subcategory_id": "male_war_spy",
+          "channel": "male",
+          "genre": "军事",
+          "display_name": "抗战谍战",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "抗战谍战"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_military_general",
+          "channel": "male",
+          "genre": "军事",
+          "display_name": "军事",
+          "source_categories": [
+            {
+              "platform": "qidian",
+              "original_category": "军事"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "军事 / 现代军事"
+            }
+          ],
+          "source_sample_size_sum": 42,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_history_general",
+          "channel": "male",
+          "genre": "历史",
+          "display_name": "历史",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "历史古代"
+            },
+            {
+              "platform": "qidian",
+              "original_category": "历史"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "历史 / 架空历史"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "历史 / 穿越历史"
+            }
+          ],
+          "source_sample_size_sum": 145,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_history_brainhole",
+          "channel": "male",
+          "genre": "历史",
+          "display_name": "历史脑洞",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "历史脑洞"
+            }
+          ],
+          "source_sample_size_sum": 59,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_mystery_spiritual",
+          "channel": "male",
+          "genre": "奇闻异事",
+          "display_name": "悬疑灵异",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "悬疑灵异"
+            },
+            {
+              "platform": "qidian",
+              "original_category": "悬疑灵异"
+            }
+          ],
+          "source_sample_size_sum": 120,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_mystery_brainhole",
+          "channel": "male",
+          "genre": "奇闻异事",
+          "display_name": "悬疑脑洞",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "悬疑脑洞"
+            }
+          ],
+          "source_sample_size_sum": 30,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_mystery_secret_arts",
+          "channel": "male",
+          "genre": "奇闻异事",
+          "display_name": "奇门秘术",
+          "source_categories": [
+            {
+              "platform": "qimao",
+              "original_category": "奇闻异事 / 奇门秘术"
+            }
+          ],
+          "source_sample_size_sum": 2,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_xianxia_cultivation",
+          "channel": "male",
+          "genre": "武侠仙侠",
+          "display_name": "仙侠修真",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "东方仙侠"
+            },
+            {
+              "platform": "qidian",
+              "original_category": "仙侠"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "武侠仙侠 / 古典仙侠"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "武侠仙侠 / 幻想修真"
+            }
+          ],
+          "source_sample_size_sum": 134,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_wuxia",
+          "channel": "male",
+          "genre": "武侠仙侠",
+          "display_name": "武侠",
+          "source_categories": [
+            {
+              "platform": "qidian",
+              "original_category": "武侠"
+            }
+          ],
+          "source_sample_size_sum": 47,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_game_sports_broad",
+          "channel": "male",
+          "genre": "游戏体育",
+          "display_name": "游戏体育",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "游戏体育"
+            }
+          ],
+          "source_sample_size_sum": 30,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_sports",
+          "channel": "male",
+          "genre": "游戏体育",
+          "display_name": "体育",
+          "source_categories": [
+            {
+              "platform": "qidian",
+              "original_category": "体育"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_game_online",
+          "channel": "male",
+          "genre": "游戏体育",
+          "display_name": "游戏/网游",
+          "source_categories": [
+            {
+              "platform": "qidian",
+              "original_category": "游戏"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "游戏 / 虚拟网游"
+            }
+          ],
+          "source_sample_size_sum": 62,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_eastern_fantasy",
+          "channel": "male",
+          "genre": "玄幻奇幻",
+          "display_name": "东方玄幻",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "传统玄幻"
+            },
+            {
+              "platform": "qidian",
+              "original_category": "玄幻"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "玄幻奇幻 / 东方玄幻"
+            }
+          ],
+          "source_sample_size_sum": 143,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_fantasy_brainhole",
+          "channel": "male",
+          "genre": "玄幻奇幻",
+          "display_name": "玄幻脑洞",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "玄幻脑洞"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_western_fantasy",
+          "channel": "male",
+          "genre": "玄幻奇幻",
+          "display_name": "西方奇幻",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "西方奇幻"
+            },
+            {
+              "platform": "qidian",
+              "original_category": "奇幻"
+            }
+          ],
+          "source_sample_size_sum": 120,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_dynasty_contest",
+          "channel": "male",
+          "genre": "玄幻奇幻",
+          "display_name": "王朝争霸",
+          "source_categories": [
+            {
+              "platform": "qimao",
+              "original_category": "玄幻奇幻 / 王朝争霸"
+            }
+          ],
+          "source_sample_size_sum": 3,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_realistic",
+          "channel": "male",
+          "genre": "现实题材",
+          "display_name": "现实",
+          "source_categories": [
+            {
+              "platform": "qidian",
+              "original_category": "现实"
+            }
+          ],
+          "source_sample_size_sum": 33,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_scifi_apocalypse",
+          "channel": "male",
+          "genre": "科幻",
+          "display_name": "科幻末世",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "科幻末世"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "科幻 / 末世危机"
+            }
+          ],
+          "source_sample_size_sum": 31,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_scifi_general",
+          "channel": "male",
+          "genre": "科幻",
+          "display_name": "科幻",
+          "source_categories": [
+            {
+              "platform": "qidian",
+              "original_category": "科幻"
+            }
+          ],
+          "source_sample_size_sum": 62,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_derivative_anime",
+          "channel": "male",
+          "genre": "衍生",
+          "display_name": "动漫衍生",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "动漫衍生"
+            }
+          ],
+          "source_sample_size_sum": 59,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_derivative_male",
+          "channel": "male",
+          "genre": "衍生",
+          "display_name": "男频衍生",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "男频衍生"
+            }
+          ],
+          "source_sample_size_sum": 30,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_multiverse",
+          "channel": "male",
+          "genre": "诸天无限",
+          "display_name": "诸天无限",
+          "source_categories": [
+            {
+              "platform": "qidian",
+              "original_category": "诸天无限"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_light_novel",
+          "channel": "male",
+          "genre": "轻小说",
+          "display_name": "轻小说",
+          "source_categories": [
+            {
+              "platform": "qidian",
+              "original_category": "轻小说"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_n_dimension_derivative",
+          "channel": "male",
+          "genre": "轻小说",
+          "display_name": "N次元 / 衍生同人",
+          "source_categories": [
+            {
+              "platform": "qimao",
+              "original_category": "N次元 / 衍生同人"
+            }
+          ],
+          "source_sample_size_sum": 1,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_urban_god_of_war",
+          "channel": "male",
+          "genre": "都市",
+          "display_name": "战神赘婿",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "战神赘婿"
+            }
+          ],
+          "source_sample_size_sum": 51,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_urban_cultivation",
+          "channel": "male",
+          "genre": "都市",
+          "display_name": "都市修真",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "都市修真"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_urban_daily_life",
+          "channel": "male",
+          "genre": "都市",
+          "display_name": "都市日常/都市生活",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "都市日常"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "都市 / 都市生活"
+            }
+          ],
+          "source_sample_size_sum": 73,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_urban_farming",
+          "channel": "male",
+          "genre": "都市",
+          "display_name": "都市种田",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "都市种田"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_urban_brainhole",
+          "channel": "male",
+          "genre": "都市",
+          "display_name": "都市脑洞",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "都市脑洞"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_urban_high_martial",
+          "channel": "male",
+          "genre": "都市",
+          "display_name": "都市高武",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "都市高武"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "都市 / 都市高武"
+            }
+          ],
+          "source_sample_size_sum": 70,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_urban_general",
+          "channel": "male",
+          "genre": "都市",
+          "display_name": "都市",
+          "source_categories": [
+            {
+              "platform": "qidian",
+              "original_category": "都市"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_urban_rural_life",
+          "channel": "male",
+          "genre": "都市",
+          "display_name": "乡村生活",
+          "source_categories": [
+            {
+              "platform": "qimao",
+              "original_category": "都市 / 乡村生活"
+            }
+          ],
+          "source_sample_size_sum": 6,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_urban_business_workplace",
+          "channel": "male",
+          "genre": "都市",
+          "display_name": "商战职场",
+          "source_categories": [
+            {
+              "platform": "qimao",
+              "original_category": "都市 / 商战职场"
+            }
+          ],
+          "source_sample_size_sum": 3,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "male_urban_expert",
+          "channel": "male",
+          "genre": "都市",
+          "display_name": "都市高手",
+          "source_categories": [
+            {
+              "platform": "qimao",
+              "original_category": "都市 / 都市高手"
+            }
+          ],
+          "source_sample_size_sum": 15,
+          "mapping_status": "mapped"
+        }
+      ]
+    },
+    "female": {
+      "enabled_for_creation": false,
+      "groups": [
+        {
+          "unified_subcategory_id": "female_ancient_brainhole",
+          "channel": "female",
+          "genre": "古代",
+          "display_name": "古言脑洞",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "古言脑洞"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_ancient_romance_customs",
+          "channel": "female",
+          "genre": "古代",
+          "display_name": "古风世情",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "古风世情"
+            }
+          ],
+          "source_sample_size_sum": 30,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_palace_household_struggle",
+          "channel": "female",
+          "genre": "古代",
+          "display_name": "宫斗宅斗",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "宫斗宅斗"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "古代言情 / 宫闱宅斗"
+            }
+          ],
+          "source_sample_size_sum": 91,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "female_ancient_farming",
+          "channel": "female",
+          "genre": "古代",
+          "display_name": "古代种田",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "种田"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "古代言情 / 种田经商"
+            }
+          ],
+          "source_sample_size_sum": 66,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "female_ancient_transmigration",
+          "channel": "female",
+          "genre": "古代",
+          "display_name": "古代穿越",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "古代穿越"
+            }
+          ],
+          "source_sample_size_sum": 20,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_ancient_danmei",
+          "channel": "female",
+          "genre": "古代",
+          "display_name": "古代纯爱",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "古代纯爱"
+            }
+          ],
+          "source_sample_size_sum": 20,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_ancient_romance",
+          "channel": "female",
+          "genre": "古代",
+          "display_name": "古代言情",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "古代言情"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "古代言情 / 古代情缘"
+            }
+          ],
+          "source_sample_size_sum": 28,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "female_ancient_multi",
+          "channel": "female",
+          "genre": "古代",
+          "display_name": "多元",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "多元"
+            }
+          ],
+          "source_sample_size_sum": 1,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_ancient_mystery",
+          "channel": "female",
+          "genre": "古代",
+          "display_name": "古代悬疑",
+          "source_categories": [
+            {
+              "platform": "qimao",
+              "original_category": "古代言情 / 古代悬疑"
+            }
+          ],
+          "source_sample_size_sum": 1,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_quick_transmigration",
+          "channel": "female",
+          "genre": "幻想",
+          "display_name": "快穿",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "快穿"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_fantasy_romance",
+          "channel": "female",
+          "genre": "幻想",
+          "display_name": "幻想言情",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "玄幻言情"
+            },
+            {
+              "platform": "jjwxc",
+              "original_category": "奇幻言情"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "幻想言情 / 异世幻想"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "幻想言情 / 玄幻仙侠"
+            }
+          ],
+          "source_sample_size_sum": 85,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "female_scifi_apocalypse",
+          "channel": "female",
+          "genre": "幻想",
+          "display_name": "科幻末世",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "科幻末世"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "幻想言情 / 末世求生"
+            }
+          ],
+          "source_sample_size_sum": 34,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "female_fantasy_multi",
+          "channel": "female",
+          "genre": "幻想",
+          "display_name": "多元",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "多元"
+            }
+          ],
+          "source_sample_size_sum": 1,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_fantasy_modern_romance",
+          "channel": "female",
+          "genre": "幻想",
+          "display_name": "幻想现言",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "幻想现言"
+            }
+          ],
+          "source_sample_size_sum": 19,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_fantasy_danmei",
+          "channel": "female",
+          "genre": "幻想",
+          "display_name": "幻想纯爱",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "未来幻想纯爱"
+            },
+            {
+              "platform": "jjwxc",
+              "original_category": "现代幻想纯爱"
+            }
+          ],
+          "source_sample_size_sum": 40,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "female_mystery",
+          "channel": "female",
+          "genre": "悬疑",
+          "display_name": "悬疑",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "女频悬疑"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_mystery_brainhole",
+          "channel": "female",
+          "genre": "悬疑",
+          "display_name": "悬疑脑洞",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "悬疑脑洞"
+            }
+          ],
+          "source_sample_size_sum": 30,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_republican_romance",
+          "channel": "female",
+          "genre": "民国",
+          "display_name": "民国言情",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "民国言情"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_game_virtual",
+          "channel": "female",
+          "genre": "游戏与虚拟世界",
+          "display_name": "游戏与虚拟世界",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "游戏体育"
+            }
+          ],
+          "source_sample_size_sum": 30,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_game_multi",
+          "channel": "female",
+          "genre": "游戏与虚拟世界",
+          "display_name": "多元",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "多元"
+            }
+          ],
+          "source_sample_size_sum": 2,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_future_game_mystery",
+          "channel": "female",
+          "genre": "游戏与虚拟世界",
+          "display_name": "未来游戏悬疑",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "未来游戏悬疑"
+            }
+          ],
+          "source_sample_size_sum": 12,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_entertainment_industry",
+          "channel": "female",
+          "genre": "现代",
+          "display_name": "星光璀璨",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "星光璀璨"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_modern_brainhole",
+          "channel": "female",
+          "genre": "现代",
+          "display_name": "现言脑洞",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "现言脑洞"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_workplace_romance",
+          "channel": "female",
+          "genre": "现代",
+          "display_name": "职场婚恋",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "职场婚恋"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "现代言情 / 职场情缘"
+            }
+          ],
+          "source_sample_size_sum": 63,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "female_ceo_wealthy_romance",
+          "channel": "female",
+          "genre": "现代",
+          "display_name": "豪门总裁",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "豪门总裁"
+            },
+            {
+              "platform": "qimao",
+              "original_category": "现代言情 / 总裁豪门"
+            }
+          ],
+          "source_sample_size_sum": 99,
+          "mapping_status": "mapped"
+        },
+        {
+          "unified_subcategory_id": "female_youth_sweet_romance",
+          "channel": "female",
+          "genre": "现代",
+          "display_name": "青春甜宠",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "青春甜宠"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_modern_multi",
+          "channel": "female",
+          "genre": "现代",
+          "display_name": "多元",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "多元"
+            }
+          ],
+          "source_sample_size_sum": 2,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_modern_romance",
+          "channel": "female",
+          "genre": "现代",
+          "display_name": "现代言情",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "现代言情"
+            }
+          ],
+          "source_sample_size_sum": 18,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_modern_danmei",
+          "channel": "female",
+          "genre": "现代",
+          "display_name": "现代纯爱",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "现代都市纯爱"
+            }
+          ],
+          "source_sample_size_sum": 20,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_era_rebirth",
+          "channel": "female",
+          "genre": "现代",
+          "display_name": "年代重生",
+          "source_categories": [
+            {
+              "platform": "qimao",
+              "original_category": "现代言情 / 年代重生"
+            }
+          ],
+          "source_sample_size_sum": 16,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_urban_fantasy",
+          "channel": "female",
+          "genre": "现代",
+          "display_name": "都市奇幻",
+          "source_categories": [
+            {
+              "platform": "qimao",
+              "original_category": "现代言情 / 都市奇幻"
+            }
+          ],
+          "source_sample_size_sum": 4,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_era_life",
+          "channel": "female",
+          "genre": "现实与年代",
+          "display_name": "年代",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "年代"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_reality_multi",
+          "channel": "female",
+          "genre": "现实与年代",
+          "display_name": "多元",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "多元"
+            }
+          ],
+          "source_sample_size_sum": 2,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_derivative_general",
+          "channel": "female",
+          "genre": "衍生",
+          "display_name": "女频衍生",
+          "source_categories": [
+            {
+              "platform": "fanqie",
+              "original_category": "女频衍生"
+            }
+          ],
+          "source_sample_size_sum": 60,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_derivative_anime_romance",
+          "channel": "female",
+          "genre": "衍生",
+          "display_name": "二次元言情",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "二次元言情"
+            }
+          ],
+          "source_sample_size_sum": 20,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_derivative_danmei",
+          "channel": "female",
+          "genre": "衍生",
+          "display_name": "衍生纯爱",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "衍生纯爱"
+            }
+          ],
+          "source_sample_size_sum": 20,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_derivative_romance",
+          "channel": "female",
+          "genre": "衍生",
+          "display_name": "衍生言情",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "衍生言情"
+            }
+          ],
+          "source_sample_size_sum": 19,
+          "mapping_status": "unmapped_passthrough"
+        },
+        {
+          "unified_subcategory_id": "female_original_light_novel",
+          "channel": "female",
+          "genre": "轻小说",
+          "display_name": "原创轻小说",
+          "source_categories": [
+            {
+              "platform": "jjwxc",
+              "original_category": "原创轻小说"
+            }
+          ],
+          "source_sample_size_sum": 1,
+          "mapping_status": "unmapped_passthrough"
+        }
+      ],
+      "creation_note": "分类映射已建立；女频内容特征识别尚未完成，因此暂不开放女频创作素材推荐与生成。女频市场分析和作品数据保留。"
+    }
+  },
+  "runtime_rules": {
+    "query_by_exact_source_pairs": true,
+    "deduplicate_works_by": "work_pk",
+    "preserve_source_identity_for_tags": [
+      "platform",
+      "tag"
+    ],
+    "preserve_source_identity_for_features": [
+      "feature_namespace",
+      "feature_id"
+    ],
+    "strategy_recommendations_must_be_recomputed_for_merged_scope": true,
+    "brief_generate_must_revalidate_authorization": true,
+    "ui_shows_platform_identity": false
+  },
+  "unmapped_policy": {
+    "behavior": "preserve_original_category_as_display_name",
+    "create_singleton_group": true,
+    "do_not_guess": true
+  },
+  "important_notes": [
+    "统一细分类映射与内容特征识别是两项独立工作。女频可以先完成题材/细分类映射，但在女频标准内容特征识别完成前仍不开放创作。",
+    "JSON内source_sample_size_sum仅是来源方向样本量相加，不是跨来源去重作品数；运行时必须按work_pk去重。",
+    "同一 platform + original_category 文本（例如晋江多元）可能出现在多个genre中，因此解析时必须同时限定channel与genre，不能只用(platform, original_category)全局查找。",
+    "分类映射基于当前48/49条A1来源方向；未来新增分类按原名建立独立单例，后续再审核。"
+  ]
+}

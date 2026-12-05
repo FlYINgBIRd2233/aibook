@@ -1,0 +1,5 @@
+-r requirements.txt
+
+# Test runner and FastAPI TestClient transport.
+pytest==8.4.2
+httpx>=0.27,<1.0

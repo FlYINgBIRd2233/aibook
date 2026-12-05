@@ -1,0 +1,1 @@
+"""NovelScope local management backend."""

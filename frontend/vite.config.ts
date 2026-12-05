@@ -1,0 +1,14 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+const apiProxyTarget = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.VITE_API_PROXY_TARGET
+const configuredPort = Number((globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env?.NOVELSCOPE_UI_PORT ?? 5173)
+
+export default defineConfig({
+  plugins: [react()],
+  server: {
+    host: '127.0.0.1',
+    port: configuredPort,
+    strictPort: true,
+    proxy: { '/api': { target: apiProxyTarget ?? 'http://127.0.0.1:8000', changeOrigin: true } },
+  },
+})

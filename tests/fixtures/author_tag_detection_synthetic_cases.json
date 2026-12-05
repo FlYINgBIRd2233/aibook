@@ -1,0 +1,77 @@
+[
+  {
+    "fixture_id": "synthetic-01",
+    "description_excerpt": "【合成标签甲】【合成标签乙】【合成标签丙】自动化测试正文。",
+    "expected_tags": [
+      "合成标签甲",
+      "合成标签乙",
+      "合成标签丙"
+    ]
+  },
+  {
+    "fixture_id": "synthetic-02",
+    "description_excerpt": "【合成类型甲】【合成设定乙】【合成标签丙】【合成规则丁】测试正文。",
+    "expected_tags": [
+      "合成类型甲",
+      "合成设定乙",
+      "合成标签丙",
+      "合成规则丁"
+    ]
+  },
+  {
+    "fixture_id": "synthetic-03",
+    "description_excerpt": "【合成标签戊、合成标签己、合成标签庚】合成故事文本。",
+    "expected_tags": [
+      "合成标签戊",
+      "合成标签己",
+      "合成标签庚"
+    ]
+  },
+  {
+    "fixture_id": "synthetic-04",
+    "description_excerpt": "【合成标签辛+合成标签壬+合成标签癸】合成故事文本。",
+    "expected_tags": [
+      "合成标签辛",
+      "合成标签壬",
+      "合成标签癸"
+    ]
+  },
+  {
+    "fixture_id": "synthetic-05",
+    "description_excerpt": "合成标签甲·合成标签乙·合成标签丙。",
+    "expected_tags": [
+      "合成标签甲",
+      "合成标签乙",
+      "合成标签丙"
+    ]
+  },
+  {
+    "fixture_id": "synthetic-06",
+    "description_excerpt": "这是普通合成说明，没有结构化标签。",
+    "expected_tags": []
+  },
+  {
+    "fixture_id": "synthetic-07",
+    "description_excerpt": "【大女主】",
+    "expected_tags": []
+  },
+  {
+    "fixture_id": "synthetic-08",
+    "description_excerpt": "“测试角色甲：这是一句普通对话。”",
+    "expected_tags": []
+  },
+  {
+    "fixture_id": "synthetic-09",
+    "description_excerpt": "合成故事开头。随后【合成标签甲】【合成标签乙】【合成标签丙】",
+    "expected_tags": []
+  },
+  {
+    "fixture_id": "synthetic-10",
+    "description_excerpt": "【系统Flow2】【武道】【无敌】",
+    "expected_tags": [
+      "系统Flow2",
+      "武道",
+      "无敌"
+    ]
+  }
+]

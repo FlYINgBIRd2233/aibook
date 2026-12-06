@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Alert, Button, Card, Collapse, DatePicker, Descriptions, Drawer, Empty, Input, InputNumber, Select, Space, Statistic, Table, Tabs, Tag, Typography, message } from 'antd'
 import type { TableColumnsType, TablePaginationConfig } from 'antd'
 import { useQuery } from '@tanstack/react-query'
@@ -7,6 +7,7 @@ import dayjs, { type Dayjs } from 'dayjs'
 import { AdminPageShell } from '../components/AdminPageShell'
 import { apiFetch } from '../../../shared/api/client'
 import type { AdminRow } from '../types/admin'
+import { useAdminChannel } from '../channelStore'
 
 type WorkFilters = { q?: string; title?: string; author?: string; work_id?: string; platform?: string; channel?: string; genre?: string; unified_subcategory_id?: string; original_category?: string; serial_status?: string; word_min?: number; word_max?: number; classification_status?: string; relation_type?: string; board_name?: string; board_type?: string; rank_min?: number; rank_max?: number; captured_from?: string; captured_to?: string; imported_from?: string; imported_to?: string; has_board?: string; tag?: string; original_tag?: string; standard_dimension?: string; standard_feature?: string; feature_status?: string; quality?: string }
 type Catalog = { items: AdminRow[]; total: number; page: number; page_size: number; page_count: number; stats: { total: number; male: number; female: number; unknown: number; platforms: Record<string, number> } }
@@ -24,11 +25,12 @@ const qualityOptions = [
 const display = (value: unknown) => value === null || value === undefined || value === '' ? '暂无数据' : String(value)
 
 export function WorksPage() {
+  const adminChannel = useAdminChannel()
   const [searchParams] = useSearchParams()
   const initialFilters: WorkFilters = {
     tag: searchParams.get('tag') || undefined,
     platform: searchParams.get('platform') || undefined,
-    channel: searchParams.get('channel') || undefined,
+    channel: searchParams.get('channel') || adminChannel,
   }
   const [draft, setDraft] = useState<WorkFilters>(initialFilters)
   const [applied, setApplied] = useState<WorkFilters>(initialFilters)
@@ -39,6 +41,11 @@ export function WorksPage() {
   const [selected, setSelected] = useState<AdminRow | null>(null)
   const [exporting, setExporting] = useState(false)
   const [granularity, setGranularity] = useState<'work' | 'rank_detail'>('work')
+  useEffect(() => {
+    setDraft(current => ({ ...current, channel: adminChannel, genre: undefined, unified_subcategory_id: undefined }))
+    setApplied(current => ({ ...current, channel: adminChannel, genre: undefined, unified_subcategory_id: undefined }))
+    setPage(1)
+  }, [adminChannel])
   const activeChannel = draft.channel === 'male' || draft.channel === 'female' ? draft.channel : 'male'
   const options = useQuery({ queryKey: ['admin-work-filter-options'], queryFn: ({ signal }) => apiFetch<WorkOptions>('/api/v1/admin/works/options', { signal }), retry: false })
   const categories = useQuery({ queryKey: ['admin-work-categories', activeChannel], queryFn: ({ signal }) => apiFetch<Categories>(`/api/v1/writing/categories?channel=${activeChannel}&include_unmapped=true`, { signal }), retry: false })
@@ -47,11 +54,11 @@ export function WorksPage() {
     Object.entries(applied).forEach(([key, value]) => { if (value !== undefined && value !== null && value !== '') params.set(key, String(value)) })
     return params.toString()
   }, [applied, page, pageSize, sortBy, sortOrder])
-  const query = useQuery({ queryKey: ['admin-works-v15b', queryParams], queryFn: ({ signal }) => apiFetch<Catalog>(`/api/v1/classification/work-catalog?${queryParams}`, { signal }), retry: false, placeholderData: previous => previous })
+  const query = useQuery({ queryKey: ['admin-works-v15b', queryParams], queryFn: ({ signal }) => apiFetch<Catalog>(`/api/v1/classification/work-catalog?${queryParams}`, { signal }), retry: false })
   const detail = useQuery({ queryKey: ['admin-work-detail-v15b', selected?.work_pk], queryFn: ({ signal }) => apiFetch<WorkDetail>(`/api/v1/classification/work-catalog/${selected?.work_pk}`, { signal }), enabled: Boolean(selected), retry: false })
   const setFilter = <K extends keyof WorkFilters>(key: K, value: WorkFilters[K]) => setDraft(prev => ({ ...prev, [key]: value }))
   const applyFilters = () => { setPage(1); setApplied({ ...draft }) }
-  const clearFilters = () => { setDraft({}); setApplied({}); setPage(1) }
+  const clearFilters = () => { setDraft({ channel: adminChannel }); setApplied({ channel: adminChannel }); setPage(1) }
   const removeFilter = (key: keyof WorkFilters) => { const next = { ...draft }; delete next[key]; setDraft(next); setApplied(next); setPage(1) }
   const subcategoryOptions = categories.data?.items.filter(item => !draft.genre || item.genre === draft.genre).map(item => ({ value: item.unified_subcategory_id, label: `${item.display_name} · ${item.unified_subcategory_id}` })) ?? []
   const rawCategoryOptions = options.data?.original_categories.filter(item => (!draft.platform || item.platform === draft.platform) && (!draft.channel || item.channel === draft.channel)).map(item => ({ value: item.original_category, label: `${item.original_category} (${item.work_count})` })) ?? []

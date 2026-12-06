@@ -328,6 +328,69 @@ button { cursor: pointer; }
 .genre-tree-row { min-height:38px; display:grid; grid-template-columns:minmax(110px,1fr) auto; align-items:center; gap:5px 10px; padding:4px 7px; border-radius:8px; }
 .genre-tree-name { font-size:15px; font-weight:600; }
 .genre-tree-id { grid-column:1/-1; font-size:12px; }
+.taxonomy-stat-grid { grid-template-columns:repeat(6,minmax(0,1fr)); margin-bottom:24px; }
+.admin-page-heading { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:22px; }
+.admin-page-heading-copy { min-width:0; }
+.admin-page-heading .ant-typography { overflow-wrap:anywhere; }
+.admin-page-heading .ant-typography h2,.admin-page-heading h2 { font-size:27px; line-height:1.25; }
+.admin-page-heading .ant-typography p { font-size:14px; line-height:1.6; }
+.admin-channel-switch { flex:none; width:max-content; padding:3px; border:1px solid #e8e5ef; border-radius:12px; background:#f1eff6; }
+.admin-channel-switch .ant-segmented-group { position:relative; }
+.admin-channel-switch .ant-segmented-thumb { inset-block:0; border-radius:9px; background:#fff; box-shadow:0 1px 4px #30294d16; transition:transform .22s cubic-bezier(.2,.8,.2,1),width .2s ease; }
+.admin-channel-switch .ant-segmented-item { z-index:1; min-width:76px; min-height:34px; padding-inline:12px; color:#777386; font-size:16px; font-weight:600; line-height:34px; text-align:center; }
+.admin-channel-switch .ant-segmented-item-selected { color:#5948bc; font-weight:650; }
+.admin-page { font-size:15px; }
+.admin-page .ant-card-head-title { font-size:16px; }
+.admin-page .ant-typography { font-size:inherit; }
+.admin-page .ant-btn { font-size:14px; }
+.admin-page .ant-tag { font-size:12px; line-height:20px; }
+.admin-page .ant-input,.admin-page .ant-select,.admin-page .ant-picker,.admin-page .ant-input-number { font-size:14px; }
+.admin-page .ant-table { font-size:14px; }
+.admin-page .ant-table-cell { font-size:14px; }
+.taxonomy-current-heading { font-size:20px !important; }
+.taxonomy-genre-card .ant-card-head-title { font-size:20px; font-weight:650; }
+.taxonomy-subcategory-title > .ant-typography { font-size:16px; }
+.taxonomy-id { font-size:12px; }
+.taxonomy-source-row .ant-tag { font-size:12px; }
+.taxonomy-source-row .ant-typography { font-size:14px; }
+.taxonomy-subcategory-title .ant-tag { font-size:12px; }
+.content-tags-dimension-card > .ant-card-head .ant-card-head-title,
+.content-tags-review-region > header .ant-typography-title { font-size:20px; }
+.content-tags-category-heading .ant-typography-title { font-size:18px; }
+.content-tag-tier2-card .ant-card-head-title { font-size:17px; }
+.content-tag-tier3-name,.content-tags-label-name.ant-btn { font-size:16px; }
+.content-tags-inline-actions .ant-btn,.content-tag-tier3-row .ant-btn { font-size:14px; }
+.content-tags-review-region .ant-tag,.content-tag-tier3-row .ant-tag { font-size:12px; }
+.admin-page .ant-select-selector,.admin-page .ant-picker,.admin-page .ant-input-number { min-height:36px; }
+.admin-page .ant-select-selection-item,.admin-page .ant-select-selection-placeholder { line-height:34px; }
+.admin-page .ant-btn-sm { font-size:13px; }
+.admin-page .ant-table-thead > tr > th { font-size:14px; }
+.admin-page .ant-table-tbody > tr > td { font-size:14px; }
+.admin-page .ant-tag { padding-inline:8px; }
+.admin-page .original-tag-intro { font-size:14px; }
+.admin-page .export-filter-grid label { font-size:14px; }
+.taxonomy-current-heading { margin:0 0 16px !important; }
+.taxonomy-version { display:block; margin-top:20px; font-size:11px; }
+.taxonomy-source-row { display:flex; align-items:center; gap:7px; margin-top:6px; }
+.taxonomy-source-row .ant-tag { margin:0; background:#f4f2fb; border-color:#ebe7f6; font-size:11px; }
+.taxonomy-source-row .ant-typography { line-height:1.45; }
+.taxonomy-channel { margin:24px 0; padding:22px; border:1px solid #e6e3f3; border-radius:18px; background:linear-gradient(145deg,#f5f4ff 0%,#fbfaff 42%,#fff 100%); }
+.taxonomy-female { border-color:#f0dfed; background:linear-gradient(145deg,#fff3fa 0%,#fcf7ff 42%,#fff 100%); }
+.taxonomy-channel-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px; }
+.taxonomy-channel-heading h3 { margin:0 0 4px !important; }
+.taxonomy-genre-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.taxonomy-genre-card { border:1px solid #e9e7f1; border-top:2px solid #d4d0f5; border-radius:14px; background:#fff; box-shadow:0 4px 16px #30294d08; }
+.taxonomy-genre-card > .ant-card-head { border-radius:12px 12px 0 0; background:#fbfaff; }
+.taxonomy-subcategory-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.taxonomy-subcategory { min-width:0; padding:12px; border:1px solid #eeedf3; border-radius:11px; background:#fff; }
+.taxonomy-subcategory-title,.taxonomy-meta,.taxonomy-sources { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.taxonomy-id { display:block; margin-top:4px; font-size:11px; overflow-wrap:anywhere; }
+.taxonomy-meta { margin-top:8px; font-size:12px; }
+.taxonomy-sources { margin-top:8px; }
+.taxonomy-sources .ant-tag { margin-inline-end:0; background:#f4f2fb; border-color:#ebe7f6; white-space:normal; }
+@media(max-width:1200px) { .taxonomy-stat-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:850px) { .taxonomy-genre-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:720px) { .taxonomy-channel { padding:14px; } .taxonomy-channel-heading { align-items:flex-start; flex-direction:column; } .taxonomy-subcategory-grid { grid-template-columns:minmax(0,1fr); } .taxonomy-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 .admin-page .ant-tree .ant-tree-node-content-wrapper { min-height:42px; padding:2px 5px; }
 .admin-page .ant-tree .ant-tree-node-selected { background:#f0edff; }
 .history-delete { color:#a73541; border-color:#f1dadd; }
@@ -341,6 +404,9 @@ button { cursor: pointer; }
   .topbar-note { display:none; }
 }
 @media(max-width:720px) {
+  .admin-page-heading { align-items:flex-start; gap:12px; }
+  .admin-page-heading .ant-typography h2,.admin-page-heading h2 { font-size:23px; }
+  .admin-channel-switch .ant-segmented-item { min-width:62px; padding-inline:8px; font-size:15px; }
   .topbar { height:auto; min-height:62px; flex-wrap:wrap; padding:8px 12px; }
   .brand { font-size:0; }
   .brand-mark { font-size:19px; }

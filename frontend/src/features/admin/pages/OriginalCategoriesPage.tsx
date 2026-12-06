@@ -6,6 +6,7 @@ import { ApiError, apiFetch } from '../../../shared/api/client'
 import { AdminPageShell } from '../components/AdminPageShell'
 import { AdminSearch } from '../components/AdminSearch'
 import type { MappingData, MappingGroup } from '../types/admin'
+import { useAdminChannel } from '../channelStore'
 const platforms: Record<string, string> = { fanqie: '番茄小说', qidian: '起点中文网', qimao: '七猫小说', jjwxc: '晋江文学城' }
 type Source = { genre: string | null; platform: string; original_category: string; sample_size: number; mapping_status: string; unmapped_reason?: string }
 type Coverage = { categories: Array<{ genre: string | null; platform: string; original_category: string; mapping_status: string; work_count: number; mapped_work_count?: number; has_current_sample?: boolean }>; category_count: number; mapped_count: number; passthrough_count: number; unmapped_count: number; topic_pending_count: number; configured_rule_count: number; configured_rules_with_current_samples: number; configured_rules_without_current_samples: number; observed_category_count: number; unique_work_coverage: number; mapped_unique_work_coverage: number }
@@ -17,7 +18,7 @@ const mappingStatusLabel = (status: string) => status === 'mapped' || status ===
 const mappingStatusColor = (status: string) => status === 'mapped' || status === 'unmapped_passthrough' ? 'green' : status === 'topic_pending' ? 'orange' : 'default'
 const mappingModeLabel = (row: Row) => row.mapping_status === 'unmapped_passthrough' ? '\u539f\u7c7b\u76f4\u901a' : row.mapping_status === 'mapped' ? (row.group?.source_categories.length && row.group.source_categories.length > 1 ? '\u591a\u6765\u6e90\u5f52\u5e76' : '\u5355\u6765\u6e90\u6620\u5c04') : '\u2014'
 export function OriginalCategoriesPage() {
-  const [channel, setChannel] = useState<'male' | 'female'>('male')
+  const channel = useAdminChannel()
   const [platform, setPlatform] = useState<string>()
   const [search, setSearch] = useState('')
   const [matchStatus, setMatchStatus] = useState<'all' | 'configured' | 'unmapped' | 'topic_pending'>('all')
@@ -126,7 +127,6 @@ export function OriginalCategoriesPage() {
         {query.data.categories.source_data_status === 'unavailable' && <Alert type="warning" showIcon message="映射配置可用，但作品分类来源数据暂不可读取；映射定义仍可浏览。" description={query.data.categories.source_data_error ?? undefined} />}
         {(coverageStats.error || filteredStats.error) && <Alert type="warning" showIcon message="作品覆盖数量暂不可读取；分类名称和映射状态仍可浏览。" />}
       <Space wrap className="admin-filter-row">
-        <Select value={channel} onChange={setChannel} options={[{ value: 'male', label: '男频' }, { value: 'female', label: '女频' }]} style={{ width: 120 }} />
         <Select allowClear placeholder="筛选平台" value={platform} onChange={value => { setPlatform(value); setPage(1) }} options={Object.entries(platforms).map(([value, label]) => ({ value, label }))} style={{ width: 190 }} />
         <Select value={matchStatus} onChange={value => { setMatchStatus(value); setPage(1) }} options={[{ value: 'all', label: '\u5168\u90e8\u72b6\u6001' }, { value: 'configured', label: '\u5df2\u914d\u7f6e\u6620\u5c04' }, { value: 'unmapped', label: '\u672a\u914d\u7f6e\u7ec6\u5206\u89c4\u5219' }, { value: 'topic_pending', label: '\u9898\u6750\u5f85\u786e\u8ba4' }]} style={{ width: 220 }} />
         <AdminSearch value={search} onSearch={value => { setSearch(value); setPage(1) }} placeholder={'\u641c\u7d22\u539f\u59cb\u5206\u7c7b\u3001\u9898\u6750\u6216 ID'} />

@@ -6,16 +6,17 @@ import { apiFetch } from '../../../shared/api/client'
 import { AdminPageShell } from '../components/AdminPageShell'
 import { AdminSearch } from '../components/AdminSearch'
 import type { AdminRow } from '../types/admin'
+import { useAdminChannel } from '../channelStore'
 
 type TagItem = { name: string; work_count: number; appearance_count: number; coverage_rate: number; platforms: Array<{ platform: string; platform_name: string; work_count: number }> }
 type TagResponse = { items?: TagItem[]; tag_count?: number; platform_tag_counts?: Record<string, number>; sample_count?: number; tagged_work_count?: number; tag_coverage_denominator?: number }
 type WorkResponse = { items?: AdminRow[]; total?: number; page?: number; page_count?: number }
 const platformLabels: Record<string, string> = { fanqie: '番茄小说', qidian: '起点中文网', qimao: '七猫小说', jjwxc: '晋江文学城' }
-const channelOptions = [{ value: '\u7537\u9891', label: '男频' }, { value: '\u5973\u9891', label: '女频' }]
+const apiGender = (value: 'male' | 'female') => value === 'male' ? '男频' : '女频'
 
 export function OriginalTagsPage() {
   const [platform, setPlatform] = useState<string>()
-  const [channel, setChannel] = useState<string>()
+  const channel = useAdminChannel()
   const [search, setSearch] = useState('')
   const [page, setPage] = useState(1)
   const [workPage, setWorkPage] = useState(1)
@@ -30,7 +31,7 @@ export function OriginalTagsPage() {
     queryFn: ({ signal }) => {
       const params = new URLSearchParams({ limit: String(pageSize), offset: String((page - 1) * pageSize) })
       if (platform) params.set('platform', platform)
-      if (channel) params.set('gender', channel)
+      params.set('gender', apiGender(channel))
       if (search.trim()) params.set('q', search.trim())
       params.set('sort', sort)
       return apiFetch<TagResponse>(`/api/v1/analysis/tags?${params}`, { signal })
@@ -42,7 +43,7 @@ export function OriginalTagsPage() {
     queryFn: ({ signal }) => {
       const params = new URLSearchParams({ tag: selected!.name, page: String(workPage), page_size: '20' })
       if (detailPlatform) params.set('platform', detailPlatform)
-      if (channel) params.set('channel', channel === '\u7537\u9891' ? 'male' : 'female')
+      params.set('channel', channel)
       return apiFetch<WorkResponse>(`/api/v1/classification/work-catalog?${params}`, { signal })
     }, enabled: Boolean(selected), retry: false,
   })
@@ -68,7 +69,6 @@ export function OriginalTagsPage() {
       <Card className="admin-section-card" style={{ marginBottom: 16 }}>
         <Space wrap className="admin-filter-row">
           <Select allowClear placeholder="全部平台" value={platform} onChange={value => { setPlatform(value); setPage(1) }} options={Object.entries(platformLabels).map(([value, label]) => ({ value, label }))} style={{ width: 190 }} />
-          <Select allowClear placeholder="全部频道" value={channel} onChange={value => { setChannel(value); setPage(1) }} options={channelOptions} style={{ width: 150 }} />
           <AdminSearch value={search} onSearch={value => { setSearch(value); setPage(1) }} placeholder="搜索标签名称" />
           <Select value={sort} onChange={setSort} options={[{ value: 'frequency', label: '按使用作品数排序' }, { value: 'name', label: '按标签名称排序' }]} style={{ width: 210 }} />
         </Space>
@@ -91,7 +91,7 @@ export function OriginalTagsPage() {
           ]} />
           <Space wrap style={{ width: '100%', margin: '18px 0' }}>
           <Select allowClear placeholder="全部来源平台" value={detailPlatform} onChange={value => { setDetailPlatform(value); setWorkPage(1) }} options={selected.platforms.map(item => ({ value: item.platform, label: platformLabels[item.platform] ?? item.platform }))} style={{ width: 210 }} />
-            <Button onClick={() => navigate(`/admin/works?tag=${encodeURIComponent(selected.name)}${detailPlatform ? `&platform=${detailPlatform}` : ''}${channel ? `&channel=${channel === '\u7537\u9891' ? 'male' : 'female'}` : ''}`)}>在作品库中继续筛选</Button>
+            <Button onClick={() => navigate(`/admin/works?tag=${encodeURIComponent(selected.name)}${detailPlatform ? `&platform=${detailPlatform}` : ''}&channel=${channel}`)}>在作品库中继续筛选</Button>
           </Space>
           <Typography.Title level={5}>关联作品</Typography.Title>
           {works.isError && <Alert type="error" message={works.error instanceof Error ? works.error.message : '关联作品加载失败'} />}

@@ -24,7 +24,7 @@ const userRoutes = [
   ['market', '市场分析'], ['create', 'AI生成短文'], ['history', '历史生成'], ['works', '我的作品'],
 ] as const
 const adminRoutes = [
-  ['overview', '数据库概览'], ['works', '作品数据库'], ['genres', '统一题材'],
+  ['overview', '数据库概览'], ['works', '作品数据库'], ['genres', '跨平台题材映射'],
   ['original-categories', '平台原始分类'], ['original-tags', '原始小标签'],
   ['imports', '数据导入批次'], ['exports', '数据导出'], ['tasks', '数据采集状态'],
 ] as const
